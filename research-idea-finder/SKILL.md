@@ -19,6 +19,7 @@ The procedure follows Microsoft's ResearchStudio-Idea (IdeaSpark and Scoop-Check
 6. **Stopping is a valid result**: "no sharp, literature-grounded problem here" or "this is already done" beats a manufactured card.
 7. **Protected fields.** Once written, a candidate's falsification paragraph and resource budget are not weakened, cheapened or swapped during revision. The only allowed changes are repairing a structurally broken falsification paragraph or adding a control. Anything else is a new candidate.
 8. **Separate author from auditor.** Whoever wrote a mechanism is the one context guaranteed to wave its bug through. Use a fresh context for checking when one is available; otherwise check by running code, not by re-reading.
+9. **The user's scope bounds the problem, not the mechanism.** When the user names topics or papers to focus on, every candidate's gap must trace to that scope. Mechanisms and inspiration may come from anywhere. How strict this is follows how specific the user was: an open request keeps the full breadth below.
 
 ## 0. Intake (no mid-flow questions)
 
@@ -28,13 +29,19 @@ Keep the user's request verbatim and re-read it at each step. Collect from the c
 - Contribution type: method, theory, benchmark, system, empirical finding, scaling study.
 - Resources: compute, paid-API budget, data access, time, skills, venue or deliverable. If unstated, assume one researcher with modest compute and 4-8 weeks, and say so. Unknown cost is "unknown", never "feasible".
 
+**Scope contract.** Before searching, write down the scope in the user's own words and sort it:
+- **Hard scope**: topics, problems or papers the user said to focus on, and anything they excluded. Named papers given as the focus define the topic; they are not just reading material.
+- **Soft context**: what you inferred, and what the project folder holds.
+
+Weigh sources in this order: the user's words, papers they named, files they attached or pointed to, other files in the folder, memory. Files the user did not point to (datasets, code, notes) are resources, not directions. They can make an idea cheaper or feasible, but a dataset's subject enters the scope only if the user names it. If the folder suggests a direction the user did not mention, say so in one line under assumptions instead of generating from it.
+
 Infer missing fields rather than interrogating. Ask at most one question, and only if the answer changes what you search for.
 
 Depth: full workflow by default. "Quick" means one generation round and a ranked top 3 with a scoop check on each, skipping the dry run; steps 1, 2 and 6's collision search are never skipped.
 
 ## 1. Evidence bundle
 
-Write **four differently-aimed queries**, each naming specific technical objects rather than broad areas:
+Write **four differently-aimed queries**, each naming specific technical objects rather than broad areas. When there is a hard scope, derive the queries from the problems the seed papers study; the broad query then serves coverage and collision finding, not new topics.
 1. Broad domain.
 2. Method signature (the technical move).
 3. Most similar problem.
@@ -43,7 +50,7 @@ Write **four differently-aimed queries**, each naming specific technical objects
 Run them across several sources (web search, arXiv, Semantic Scholar, OpenReview, OpenAlex, Google Scholar, any connected paper tools) in two windows: the last 0-6 months, where collisions hide, and 6-24 months. Use full-sentence descriptions as well as keywords. Take results from every query in turn so the first query does not fill the pool.
 
 Then:
-- **Partition** each paper as core, adjacent (useful baseline, different mechanism) or off-topic. When unsure between core and adjacent, keep it core; a wrong drop is unrecoverable.
+- **Partition** each paper as core, adjacent (useful baseline, different mechanism) or off-topic, judged against the hard scope when there is one. When unsure between core and adjacent, keep it core; a wrong drop is unrecoverable.
 - **Coverage check**: name landmark papers you expect but did not see, search for each by title, and admit only those you can actually find.
 - **Read method sections** of the 10-15 closest core papers. Abstracts hide the scope limits and implementation details that define what a paper did not do.
 - Build a **literature table** of roughly 30-50 papers: paper, date, venue, the bottleneck it targets, what it leaves open, how it was found.
@@ -59,7 +66,7 @@ If fewer than about five papers truly relate, or the direction is too broad to a
 
 **Bottleneck statement.** One paragraph citing at least two retrieved papers. State the failure: what breaks, under what condition, and why current machinery cannot produce the needed quantity. "Robustness of X" is a topic, not a bottleneck. Litmus test: if one named mechanism would close it by definition, it is solution-shaped; rewrite it so several different cures could compete.
 
-**Gaps** (at least two). Each must sit at what a frontier leaf leaves open, never at something an ancestor already solved.
+**Gaps** (at least two). Each must sit at what a frontier leaf leaves open, never at something an ancestor already solved. With a hard scope, each gap names the seed paper or stated topic it belongs to.
 - Additive: an unmet need no leaf achieves, phrased as the missing outcome.
 - Subtractive: an assumption every leaf silently inherits, phrased as the unasked question, without naming the replacement.
 - Places where two papers disagree are good gap sites.
@@ -70,8 +77,8 @@ If fewer than about five papers truly relate, or the direction is too broad to a
 
 Write 6-10 candidates of 3-4 sentences each: gap closed, mechanism, why it should work. Re-sampling one prompt mostly repeats itself, so vary the move:
 - The ideation patterns below.
-- **Constraint-driven**: the best idea that fits the user's exact budget and data.
-- **Inspiration search**: a paper not known to relate to this problem whose mechanism could help; look in adjacent subareas and one distant field.
+- **Constraint-driven**: the best idea that fits the user's exact budget and data. Available data shapes how a scoped gap is tested; it does not supply the gap.
+- **Inspiration search**: a paper not known to relate to this problem whose mechanism could help; look in adjacent subareas and one distant field. The borrowed part is the mechanism; the problem stays inside the scope.
 - **Recombination**: the purpose of one retrieved paper with the mechanism of another.
 - **Counterfactual**: flip an assumption shared across the lineage (highest novelty, lowest feasibility; check hard).
 
@@ -98,6 +105,12 @@ Between rounds, decide what knowledge is missing and search for it. Two or three
 | Design a property-targeting pretext objective | A label-free objective only the target property minimizes | States what the method collapses to without the targeting step |
 
 Caution from the same corpus: pairing "decompose for differentiated treatment" with a manufactured signal, a structural prior or an operator substitution was rejected more often than average. If used, each part's effect must be separately identifiable.
+
+**Scope gate.** Re-read the scope contract and give each candidate an anchor: the seed paper or stated topic its gap belongs to, in one phrase.
+- **In scope**: the gap sits inside the hard scope, whatever field the mechanism comes from. Keep it.
+- **Out of scope**: the gap belongs to a topic the user did not name, including one that only appears in the project's data. Rewrite it so the gap is in scope, or drop it.
+
+Fewer in-scope candidates beat a full list padded from outside. If the scope yields fewer than six, present what it yields and say the scope is narrow. You may add one clearly labelled out-of-scope idea below the shortlist, never inside it or in the ranking, and only if the user did not rule such ideas out. With no hard scope, skip the gate.
 
 Rank the shortlist as in step 7 and ask the user to choose one. Human selection measurably beats model ranking here. If they are not available, take the top one and say so.
 
@@ -198,7 +211,7 @@ For the shortlist, and whenever comparing ideas:
 - Implementability: per step, how to build it. Separate ordinary implementation choices from core operations that are still undefined, and list the latter as open decisions for the author instead of filling them in
 - Reviewer concerns and responses, including any research family worth a further search
 - First 48 hours of work
-- Whether it follows the user's stated direction
+- Whether it follows the user's stated direction, naming its scope anchor
 - Status line: research proposal, not experimentally validated
 
 Leave out calendars, experiment matrices and expected-results tables.
@@ -211,9 +224,9 @@ Offer to scaffold or run the minimal test. With results in hand, split new candi
 
 ## Output order
 
-1. Assumptions and constraints used
+1. Assumptions and constraints used, including the scope contract and any folder-suggested direction you did not follow
 2. Field map: lineage, anchor paper, bottleneck, gaps (brief, linked)
-3. Shortlist table with ranking and close calls
+3. Shortlist table with ranking, close calls and each candidate's scope anchor
 4. Idea card, or the stop diagnosis
 5. Dropped candidates, one line each with the reason
 6. Sources, and what was searched but not found
